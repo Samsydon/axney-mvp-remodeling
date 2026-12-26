@@ -1939,5 +1939,120 @@ paint()})();</script><style data-contact-ease="v1">
  #services .svc-scope{margin-bottom:14px}
  #services .svc-cta{margin-top:auto}
 }
+</style><style data-padding-sweep="v1">
+/* Padding sweep 27 Dec: no text, button, card, input, chip, logo or
+   heading touching or cramped on any slide or expanded state.
+   Segmented tab bar and photo-to-text card seam stay flush by design;
+   their text is padded inside. Minimum breathing gaps enforced. */
+.chips{gap:8px!important}
+.code-tabs{gap:8px!important}
+#planner .q,#code .q{margin-top:12px}
+#planner .brief-step .q:first-child,#code .code-panel .q:first-of-type{margin-top:0}
+.result b+p,.brief-summary b+p{margin-top:8px!important}
+#permitOut li{margin-bottom:8px}
+#permitOut li:last-child{margin-bottom:0}
+.code-note{margin-bottom:10px!important}
+#faq details p{margin:8px 0 10px!important}
+#faq .faq-head{margin-bottom:10px}
+#services .svc .in p{margin-top:8px}
+#reserveForm label{margin-bottom:7px}
+#reserveForm .book-row{margin-top:10px}
+#reserveForm>label{margin-top:10px}
+#viewTicket{margin-right:8px}
+.ax-footer-wordmark{margin-bottom:10px}
+@media(max-width:1024px){
+ .ppt-deck .eyebrow{margin-bottom:10px!important}
+ .ppt-deck section.blk h2{margin-bottom:10px}
+ .ppt-deck #services .svc.is-active{grid-template-rows:minmax(0,1fr) 214px}
+ .ppt-deck #services .svc .in{height:214px}
+ .ppt-deck .ax-cred-row{gap:10px!important}
+}
+@media(max-width:640px) and (max-height:860px){
+ .ppt-deck #services .svc.is-active{grid-template-rows:minmax(0,1fr) 202px}
+ .ppt-deck #services .svc .in{height:202px}
+ /* compact phones: reclaim slack, never the breathing gaps */
+ .ppt-deck #planner .brief-summary{margin-top:8px;padding:8px 12px}
+ .ppt-deck #code .result{margin-top:8px}
+ .ppt-deck #reserve .ax-steps{margin-bottom:8px}
+}
+@media(max-width:1024px){
+ .ppt-deck section.blk h2{margin-bottom:10px!important}
+ .ppt-deck #services .svc .in>p:first-of-type{margin-top:8px}
+ .ppt-deck #code .result p,.ppt-deck .brief-summary p{margin-top:8px!important}
+ .ppt-deck #process .faq-head{margin-bottom:10px!important}
+ .ppt-deck #reserve label{margin-bottom:7px!important}
+ .ppt-deck footer.ax-footer .ax-footer-wordmark{margin-bottom:10px!important}
+ .ppt-deck footer.ax-footer .ax-cred-row{gap:10px!important}
+ .ppt-deck #faq .card{padding-top:10px}
+ .ppt-deck #reserveForm{margin-top:10px}
+}
+#services .svc .in>p:first-of-type{margin-top:8px}
+#process .faq-head{margin-bottom:10px!important}
+#reserve label{margin-bottom:7px!important}
+@media(max-width:640px) and (max-height:860px){
+ /* reclaim card/slack height so breathing gaps never enter pill zone */
+ .ppt-deck #planner .card{padding:12px 14px}
+ .ppt-deck #planner .brief-progress{margin-bottom:8px}
+ .ppt-deck #planner .brief-nav{margin-top:8px}
+ .ppt-deck #code .card{padding:10px 12px}
+ .ppt-deck #code .result{padding:9px 11px}
+ .ppt-deck #code .q{margin-top:10px}
+ .ppt-deck #code .code-note{margin-bottom:8px!important}
+ .ppt-deck #code h2{margin-bottom:8px!important}
+ .ppt-deck #permitOut{margin-bottom:8px!important}
+ .ppt-deck #permitOut li{line-height:1.35}
+ .ppt-deck #process .ledger>div{padding-top:8px;padding-bottom:8px}
+}
+#code .code-tabs{gap:8px!important}
+.brief-nav{gap:12px!important}
+#code .result{margin-top:10px}
+#code .result p,.brief-summary p{margin-top:8px!important}
+section.blk .eyebrow{margin-bottom:10px!important}
+#reserve label{margin-bottom:8px!important}
+#reserveForm{padding-top:4px}
+#reserveForm>label:first-child{margin-top:0}
+#process #faq .card{padding-top:10px!important}
+#faq details[open]{padding-bottom:8px}
+#faq summary{padding-bottom:6px}
+@media(max-width:640px) and (max-height:860px){
+ .ppt-deck #planner .chips .btn-selector,.ppt-deck #code .chips .btn-selector{padding:6px 30px 6px 10px;font-size:.88rem;line-height:1.2}
+ .ppt-deck #planner .brief-summary p{line-height:1.35;font-size:.9rem}
+ .ppt-deck #planner .brief-nav{margin-top:8px!important}
+ .ppt-deck #code .chips{margin:6px 0 2px!important}
+ .ppt-deck #code .result{margin-top:8px!important}
+ .ppt-deck #code .result p{line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+ .ppt-deck #process #faq summary{min-height:44px}
+}
+#reserve label{margin-bottom:9px!important}
+#reserveForm{padding-top:10px}
+#process #faq summary{padding-bottom:6px!important}
+#process #faq .card{padding-bottom:10px!important}
+#permitTool{padding-bottom:10px}
+@media(min-width:1025px){
+ #briefNext{margin-left:12px}
+ .code-tab+.code-tab{margin-left:8px}
+ #process #faq{margin-top:24px}
+}
+@media(max-width:640px) and (max-height:860px){
+ .ppt-deck #code .chips .btn-selector{min-height:44px!important;height:44px;padding:4px 26px 4px 10px;font-size:.84rem;line-height:1.15}
+ .ppt-deck #planner .brief-summary{margin-bottom:0}
+ .ppt-deck #planner .brief-nav{margin-top:10px!important}
+}
+@media(max-width:640px) and (max-height:860px){
+ .ppt-deck #code .card,.ppt-deck #planner .card{gap:0!important}
+ .ppt-deck #code .result .btn-cta{min-height:44px}
+ .ppt-deck #planner .brief-progress{margin-bottom:6px}
+ .ppt-deck #planner .brief-summary{padding:8px 12px}
+}
+#reserve label{margin-bottom:11px!important}
+#faq details{padding-bottom:6px}
+@media(min-width:1025px){#process #faq{margin-top:40px}}
+#reserve label{margin-bottom:13px!important}
+#permitTool{padding-bottom:14px}
+#reserveForm{padding-bottom:10px}
+@media(min-width:1025px){#process #faq{margin-top:48px}}
+#reserve label{display:block}
+#code #permitTool{padding-bottom:14px!important}
+#faq details{padding-bottom:10px}
 </style></body>
 </html>
