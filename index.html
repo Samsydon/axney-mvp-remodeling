@@ -1922,5 +1922,22 @@ paint()})();</script><style data-contact-ease="v1">
  .ppt-deck .ax-footer-nav a{min-height:84px!important}
  .ppt-deck footer.ax-footer .ax-cred-row .ax-footer-card:nth-child(3) img{height:48px!important;max-height:48px!important}
 }
+</style><style data-scope-cta-gap="v1">
+/* Scope text to CTA gap: text block taller so auto margin leaves a real
+   breathing gap, standardized card rows unchanged per tab, no jump. */
+@media(max-width:1024px){
+ .ppt-deck #services .svc.is-active{grid-template-rows:minmax(0,1fr) 210px}
+ .ppt-deck #services .svc .in{height:210px}
+ .ppt-deck #services .svc-scope{margin-bottom:0}
+ .ppt-deck #services .svc-cta{margin-top:auto}
+}
+@media(max-width:640px) and (max-height:860px){
+ .ppt-deck #services .svc.is-active{grid-template-rows:minmax(0,1fr) 198px}
+ .ppt-deck #services .svc .in{height:198px}
+}
+@media(min-width:1025px){
+ #services .svc-scope{margin-bottom:14px}
+ #services .svc-cta{margin-top:auto}
+}
 </style></body>
 </html>
