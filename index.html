@@ -1268,5 +1268,163 @@ paint(0);
 window.__axneyCraft={stepper:paint};
 })();
 </script>
+<style data-ppt-slides="v1">
+/* PPT slides (26 Dec 21:08+21:10 PKT): mobile+tablet only (<=1024px), native app behaviour; laptop/desktop normal scroll/layout, no slide lock. Every section is one slide. The deck is
+   transform-only and body scroll is locked, so stopping or exploring between
+   slides is impossible; every gesture lands on the exact next/previous slide. */
+@media(max-width:1024px){
+ html.ppt-on,body.ppt-on{height:100dvh;overflow:hidden;overscroll-behavior:none;scroll-snap-type:none;scroll-behavior:auto}
+ body.ppt-on{position:fixed;inset:0;width:100%;touch-action:none}
+ .ppt-deck{height:100dvh;will-change:transform;transition:transform .62s var(--ease-snappy)}
+ .ppt-deck>.ppt-slide{margin:0!important;height:100dvh!important;min-height:100dvh!important;max-height:100dvh!important;overflow:hidden;scroll-snap-align:none;scroll-margin:0;flex:none}
+ body.ppt-on main{display:none}
+ /* tablet: native app slide, content column centred, never stretched */
+ @media(min-width:641px){
+  .ppt-deck>.ppt-slide>.wrap,.ppt-deck>.ppt-slide>.ax-footer-inner{max-width:760px;margin-inline:auto;width:100%}
+  .ppt-deck>[data-editorial-hero] [data-hero-copy]{max-width:760px;margin-inline:auto;width:100%}
+  .ppt-deck>.ppt-slide h2{font-size:2.15rem}
+  .ppt-deck>.ppt-slide>.wrap{justify-content:center!important;gap:18px}
+  .ppt-deck #proof .authority-grid,.ppt-deck .review-rail,.ppt-deck #services .svc-grid,.ppt-deck #faq,.ppt-deck #scopeTool{flex:none}
+  .ppt-deck #proof .auth-card{height:auto;min-height:148px}
+  .ppt-deck .review-rail figure.is-active{height:auto}
+  .ppt-deck #services .svc.is-active{height:auto}
+  .ppt-deck #services .svc img{flex:none;aspect-ratio:16/10}
+  .ppt-deck #reserve .card{flex:none;justify-content:flex-start;gap:10px}
+  .ppt-deck>footer.ppt-slide>.ax-footer-inner{justify-content:center!important;gap:18px}
+  .ppt-deck .ax-footer-group{flex:none}
+ }
+}
+@media(max-width:1024px) and (prefers-reduced-motion:reduce){.ppt-deck{transition:none}}
+</style>
+<script data-ppt-slides="v1">
+(function(){
+var slides=[].slice.call(document.querySelectorAll('[data-screen-fit]')).filter(function(e){return /^\d$/.test(e.dataset.screenFit)}).sort(function(a,b){return a.dataset.screenFit-b.dataset.screenFit});
+if(slides.length<2)return;
+var reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+var mq=matchMedia('(max-width:1024px)');
+var deck=null,idx=0,lock=false,lockTimer=null,orig=[];
+slides.forEach(function(s){orig.push({el:s,parent:s.parentNode,next:s.nextSibling})});
+function slideIndexFor(el){if(!el)return -1;for(var i=0;i<slides.length;i++){if(slides[i]===el||slides[i].contains(el))return i}return -1}
+function hashIndex(){var id=(location.hash||'').slice(1);if(!id)return 0;return Math.max(0,slideIndexFor(document.getElementById(id)))}
+function sync(){
+ var cur=slides[idx];
+ document.documentElement.dataset.pptSlide=String(idx+1);
+ var name=document.getElementById('pillName'),pct=document.getElementById('pillPct'),scr=document.getElementById('pillScreen'),dot=document.getElementById('pillDot');
+ if(name&&cur.dataset.sectionName)name.textContent=cur.dataset.sectionName;
+ if(dot&&cur.dataset.dot)dot.style.color=cur.dataset.dot;
+ if(pct)pct.textContent=Math.round(idx/(slides.length-1)*100)+'%';
+ if(scr)scr.textContent=(idx+1)+'/'+slides.length;
+ document.body.classList.toggle('section-pill-on',idx>=1);
+ document.body.classList.toggle('scrolled',idx>=1);
+ document.body.classList.toggle('at-reserve',idx===6);
+ var hdr=document.querySelector('header[data-editorial-header]');if(hdr)hdr.classList.toggle('is-scrolled',idx>=1);
+ var bar=document.getElementById('readProgress');if(bar)bar.style.width=(idx/(slides.length-1)*100)+'%';
+ var mc=document.getElementById('menuCurrent');if(mc)mc.textContent=cur.dataset.sectionName||'Home';
+ document.querySelectorAll('[data-screen-link]').forEach(function(a){a.classList.toggle('is-current',a.getAttribute('href')==='#'+cur.id)});
+ var dock=document.getElementById('dockBtn');
+ if(dock){var show=(idx===5);dock.style.opacity=show?'1':'0';dock.style.pointerEvents=show?'auto':'none';dock.style.transform=show?'none':'translateY(90px)';dock.classList.toggle('show',show)}
+ var btn=document.querySelector('[data-back-to-top]');
+ if(btn){btn.hidden=idx===0;document.body.classList.toggle('back-top-on',idx>=1)}
+ if(document.activeElement&&slides[idx]&&!slides[idx].contains(document.activeElement)&&document.activeElement.blur&&document.activeElement.closest&&document.activeElement.closest('.ppt-slide'))document.activeElement.blur();
+ slides.forEach(function(s,i){var off=i!==idx;s.setAttribute('aria-hidden',off?'true':'false');});
+}
+function apply(animate){
+ if(!deck)return;
+ deck.style.transition=(animate&&!reduced)?'':'none';
+ deck.style.transform='translate3d(0,'+(-idx*100)+'dvh,0)';
+ /* force reflow so a no-animate jump never transitions from a stale offset */
+ void deck.offsetHeight;
+ if(!animate||reduced)deck.style.transition='';
+ sync();
+}
+function go(i,explicit){
+ if(!deck)return false;
+ i=Math.max(0,Math.min(slides.length-1,i));
+ if(lock&&!explicit)return false;
+ if(i===idx){apply(false);return true}
+ idx=i;lock=true;document.documentElement.dataset.pptLock='1';
+ apply(true);
+ clearTimeout(lockTimer);
+ lockTimer=setTimeout(function(){lock=false;delete document.documentElement.dataset.pptLock;apply(false)},reduced?40:680);
+ return true;
+}
+function step(d){if(lock)return false;return go(idx+d,false)}
+function build(){
+ if(deck||!mq.matches)return;
+ deck=document.createElement('div');deck.className='ppt-deck';deck.setAttribute('data-ppt-deck','v1');
+ var main=document.querySelector('main');
+ document.body.insertBefore(deck,main||document.body.firstChild);
+ slides.forEach(function(s){s.classList.add('ppt-slide');deck.appendChild(s)});
+ document.documentElement.classList.add('ppt-on');document.body.classList.add('ppt-on');
+ idx=hashIndex();apply(false);
+}
+function teardown(){
+ if(!deck)return;
+ orig.forEach(function(o){o.el.classList.remove('ppt-slide');o.el.removeAttribute('aria-hidden');
+  if(o.next&&o.next.parentNode===o.parent)o.parent.insertBefore(o.el,o.next);else o.parent.appendChild(o.el)});
+ deck.remove();deck=null;lock=false;
+ document.documentElement.classList.remove('ppt-on');document.body.classList.remove('ppt-on');
+ delete document.documentElement.dataset.pptLock;delete document.documentElement.dataset.pptSlide;
+}
+function exempt(t){return !!(t.closest&&t.closest('input,select,textarea,.menu-sheet,.ax-ticket-modal,dialog,[data-no-page]'))}
+function horiz(t){return !!(t.closest&&t.closest('.review-rail,.svc-grid,.strip'))}
+function modalOpen(){return document.body.style.overflow==='hidden'||!!document.querySelector('.menu-sheet.open,.ax-ticket-modal.open,dialog[open]')}
+/* capture phase: PPT engine owns vertical intent, legacy scroll paging never runs */
+var ts=null;
+document.addEventListener('touchstart',function(e){
+ if(!deck||e.touches.length!==1)return;
+ ts={y:e.touches[0].clientY,x:e.touches[0].clientX,t:e.target,at:Date.now(),done:false};
+},{capture:true,passive:true});
+document.addEventListener('touchmove',function(e){
+ if(!deck||!ts||modalOpen())return;
+ var dy=ts.y-e.touches[0].clientY,dx=ts.x-e.touches[0].clientX;
+ if(Math.abs(dx)>Math.abs(dy)*1.2&&horiz(ts.t))return;
+ if(Math.abs(dy)>8){e.preventDefault();e.stopPropagation()}
+ if(!ts.done&&Math.abs(dy)>42&&!exempt(ts.t)){ts.done=true;step(dy>0?1:-1)}
+},{capture:true,passive:false});
+document.addEventListener('touchend',function(e){
+ if(!deck||!ts)return;
+ var dy=ts.y-(e.changedTouches[0]?e.changedTouches[0].clientY:ts.y);
+ var dx=ts.x-(e.changedTouches[0]?e.changedTouches[0].clientX:ts.x);
+ var flick=Date.now()-ts.at<260&&Math.abs(dy)>24;
+ if(!ts.done&&!modalOpen()&&!exempt(ts.t)&&(Math.abs(dy)>42||flick)&&Math.abs(dy)>Math.abs(dx))step(dy>0?1:-1);
+ ts=null;
+},{capture:true,passive:true});
+var wheelAcc=0,wheelAt=0;
+document.addEventListener('wheel',function(e){
+ if(!deck||modalOpen()||exempt(e.target))return;
+ e.preventDefault();e.stopPropagation();
+ if(lock)return;
+ var now=Date.now();if(now-wheelAt>240)wheelAcc=0;wheelAt=now;
+ wheelAcc+=e.deltaY;
+ if(Math.abs(wheelAcc)>48){var d=wheelAcc>0?1:-1;wheelAcc=0;step(d)}
+},{capture:true,passive:false});
+document.addEventListener('keydown',function(e){
+ if(!deck||modalOpen()||exempt(e.target))return;
+ var k=e.key;
+ if(k==='ArrowDown'||k==='PageDown'||k===' '){e.preventDefault();e.stopPropagation();step(1)}
+ else if(k==='ArrowUp'||k==='PageUp'){e.preventDefault();e.stopPropagation();step(-1)}
+ else if(k==='Home'){e.preventDefault();e.stopPropagation();go(0,true)}
+ else if(k==='End'){e.preventDefault();e.stopPropagation();go(slides.length-1,true)}
+},true);
+document.addEventListener('click',function(e){
+ if(!deck)return;
+ if(e.target.closest&&e.target.closest('#dockBtn')){e.preventDefault();e.stopPropagation();go(6,true);return}
+ if(e.target.closest&&e.target.closest('[data-back-to-top]')){e.preventDefault();e.stopPropagation();go(0,true);return}
+ var a=e.target.closest&&e.target.closest('a[href^="#"]');if(!a)return;
+ var id=a.getAttribute('href').slice(1),i=slideIndexFor(document.getElementById(id));
+ if(i>=0){e.preventDefault();e.stopPropagation();var sh=document.getElementById('menuSheet'),bd=document.getElementById('backdrop');if(sh)sh.classList.remove('open');if(bd)bd.classList.remove('on');document.body.style.overflow='';go(i,true);history.replaceState(null,'','#'+id)}
+},true);
+addEventListener('resize',function(){if(mq.matches){build();apply(false)}else teardown()});
+addEventListener('orientationchange',function(){setTimeout(function(){apply(false)},60)});
+addEventListener('hashchange',function(){if(deck)go(hashIndex(),true)});
+build();
+window.__axneyPPT={go:go,step:step,index:function(){return idx},locked:function(){return lock},
+ offset:function(){return deck?Math.round(deck.getBoundingClientRect().top):null},
+ slideTop:function(){return Math.round(slides[idx].getBoundingClientRect().top)},
+ slides:slides.length,active:function(){return !!deck}};
+window.__axneyPaging={go:function(i){return go(i,true)},current:function(){return idx},locked:function(){return lock},screens:slides.length};
+})();
+</script>
 </body>
 </html>
