@@ -226,6 +226,7 @@ body.dock-suppressed .bottom-bar,body:not(.scrolled) .bottom-bar,body.at-reserve
 
 <div id="readProgress" aria-hidden="true"></div><dialog id="lookbookDialog" aria-label="Project photo viewer"><button type="button" class="btn-cta" id="lookbookClose" data-park-variant="solid">Close photo</button><img decoding="async" id="lookbookImg" alt="" width="1100" height="732" loading="lazy" hidden src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw=="></dialog><div class="ax-section-pill" data-section-pill id="sectionPill"><span id="pillDot" style="color:#D69828">●</span><span id="pillName">Proof</span><span id="pillPct">0%</span><span id="pillScreen" aria-label="Screen">1/8</span></div>
 <div class="ax-powered-pill" data-powered-pill>Preview site by Axney</div>
+<button type="button" class="ax-back-top" data-back-to-top aria-label="Back to top" hidden><svg aria-hidden="true" viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
 <button class="bottom-bar" data-bottom-dock type="button" id="dockBtn" data-park-variant="subtle">Book free estimate</button>
 <div class="backdrop" id="backdrop"></div>
 <nav class="menu-sheet" data-menu-sheet data-option-menu="screens" id="menuSheet" aria-label="Menu">
@@ -1058,6 +1059,39 @@ document.addEventListener('click',function(e){
  if(idx>=0){e.preventDefault();go(idx,true);history.replaceState(null,'','#'+id)}
 },true);
 window.__axneyPaging={go:go,current:current,locked:function(){return lock},screens:screens.length};
+})();
+</script>
+<style data-back-to-top="v1">
+.ax-back-top{position:fixed;left:calc(50% - 3px);bottom:8px;transform:translateX(-50%);width:44px;height:44px;min-width:44px;min-height:44px;padding:0;margin:0;border:0;outline:0;background:transparent;background-color:transparent;box-shadow:none;color:#B97E14;display:flex;align-items:center;justify-content:center;cursor:pointer;z-index:61;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .25s ease,visibility .25s}
+.ax-back-top svg{display:block;filter:drop-shadow(0 1px 2px rgba(255,255,255,.85))}
+[data-theme="dark"] .ax-back-top{color:#E3AD44}
+[data-theme="dark"] .ax-back-top svg{filter:drop-shadow(0 1px 2px rgba(0,0,0,.8))}
+body.back-top-on .ax-back-top{opacity:1;visibility:visible;pointer-events:auto}
+body.back-top-on .ax-section-pill{padding:0 8px;gap:5px}
+body.back-top-on .ax-powered-pill{padding:0 10px;min-width:0}
+.ax-back-top:focus-visible{outline:3px solid #B97E14;outline-offset:2px;border-radius:50%}
+@media(prefers-reduced-motion:reduce){.ax-back-top{transition:none}}
+</style>
+<script data-back-to-top="v1">
+(function(){
+var btn=document.querySelector('[data-back-to-top]');if(!btn)return;
+var reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function sync(){
+ var on=scrollY>innerHeight*0.5;
+ document.body.classList.toggle('back-top-on',on);
+ btn.hidden=!on;
+}
+addEventListener('scroll',sync,{passive:true});addEventListener('resize',sync);sync();
+btn.addEventListener('click',function(){
+ var goHome=function(){
+  if(window.__axneyPaging&&window.__axneyPaging.go){window.__axneyPaging.go(0,true)}
+  else{scrollTo({top:0,behavior:reduced?'auto':'smooth'})}
+ };
+ if(window.__axneyPaging&&window.__axneyPaging.locked&&window.__axneyPaging.locked()){
+  var wait=setInterval(function(){if(!window.__axneyPaging.locked()){clearInterval(wait);goHome()}},90);
+ }else{goHome()}
+});
+window.__axneyBackTop={sync:sync,visible:function(){return !btn.hidden&&document.body.classList.contains('back-top-on')}};
 })();
 </script>
 </body>
