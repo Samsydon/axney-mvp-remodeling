@@ -211,7 +211,7 @@ body.dock-suppressed .bottom-bar,body:not(.scrolled) .bottom-bar,body.at-reserve
 <button type="button" class="btn-selector" id="rescheduleBtn" hidden data-park-variant="plain">Reschedule</button></p>
 </form>
 </div>
-<p class="note talk-note">Prefer to talk? Call <a href="tel:+18337002687">(833) 700-2687</a> or email <a href="mailto:Info@mvp-remodeling.com">Info@mvp-remodeling.com</a>.</p>
+<p class="note talk-note">Prefer to talk? Call <a href="tel:+18337002687">(833) 700-2687</a> or <a href="mailto:Info@mvp-remodeling.com">email MVP</a>.</p>
 </div>
 </section>
 </main>
@@ -296,7 +296,7 @@ function seismicText(){
   if(age==='Before 1960')score+=2;else if(age==='1960–1989')score+=1;else if(age==='Not sure')score+=1;
   if(found.indexOf('Raised')===0)score+=1;else if(found==='Hillside')score+=2;else if(found==='Not sure')score+=1;
   if(signs!=='None of these')score+=2;
-  if(score>=4)return 'Higher attention: a '+age.toLowerCase()+' home on a '+found.toLowerCase()+' foundation with '+signs.toLowerCase()+' noted. Book a foundation consult so MVP can inspect anchoring, cripple walls and drainage in person.';
+  if(score>=4)return 'Higher attention: book a foundation consult. MVP inspects anchoring, cripple walls and drainage in person.';
   if(score>=2)return 'Worth a look: book a seismic check at the free estimate, anchoring first.';
   return 'Lower signal: no urgency flagged. Ask MVP to glance at anchoring anyway.';
 }
@@ -1570,6 +1570,111 @@ window.__axneyPaging={go:function(i){return go(i,true)},current:function(){retur
  #process .ledger span{line-height:1.58}
  #faq summary{min-height:48px;line-height:1.4}
  #faq details p{line-height:1.58}
+}
+</style><style data-pill-nogo="v1">
+/* Pill no-go (Dudo 26 Dec 23:18 PKT): bottom chrome zone (section pill +
+   Preview pill + back-to-top arrow) is a no-go area for any text/content,
+   every slide and expanded state. Content ends above the reserved zone. */
+@media(max-width:1024px){
+ :root{--ax-pill-nogo:calc(66px + env(safe-area-inset-bottom))}
+ .ppt-deck>.ppt-slide>.wrap,.ppt-deck>footer.ppt-slide>.ax-footer-inner{flex:1 1 auto;width:100%;height:auto!important;max-height:100%;min-height:0;padding-bottom:var(--ax-pill-nogo)!important;box-sizing:border-box}
+ .ppt-deck>.ppt-slide>.wrap>*{min-height:0}
+ .ppt-deck>section.blk.ppt-slide,.ppt-deck>footer.ppt-slide{padding-top:0!important;padding-bottom:0!important;box-sizing:border-box}
+ .ppt-deck>section.blk.ppt-slide>.wrap,.ppt-deck>footer.ppt-slide>.ax-footer-inner{padding-top:72px}
+ .ppt-deck [data-hero-copy]{padding-bottom:var(--ax-pill-nogo)!important;box-sizing:border-box}
+ .ppt-deck #proof>.wrap,.ppt-deck #services>.wrap,.ppt-deck #planner>.wrap,.ppt-deck #code>.wrap,.ppt-deck #process>.wrap,.ppt-deck #reserve>.wrap{padding-bottom:var(--ax-pill-nogo)!important}
+ /* Book: card flex-fits canvas, contact above clearance, booked state compact */
+ .ppt-deck #reserve>.wrap{gap:8px;justify-content:flex-start}
+ .ppt-deck #reserve .card{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;overflow:hidden}
+ .ppt-deck #reserve form{flex:1 1 auto;min-height:0;display:flex;flex-direction:column}
+ .ppt-deck #reserve .talk-note{flex:none}
+ .ppt-deck #reserve:has(#viewTicket:not([hidden])) .lede{display:none}
+ .ppt-deck #reserve:has(#viewTicket:not([hidden])) .ax-steps{margin-bottom:2px}
+ .ppt-deck #reserve:has(#viewTicket:not([hidden])) label{margin:5px 0 3px}
+ .ppt-deck #reserve:has(#viewTicket:not([hidden])) input,.ppt-deck #reserve:has(#viewTicket:not([hidden])) select{min-height:44px;height:44px}
+ .ppt-deck #reserve:has(#viewTicket:not([hidden])) textarea{min-height:42px}
+ .ppt-deck #reserve:has(#viewTicket:not([hidden])) form>p{margin-top:8px!important}
+ .ppt-deck #reserve #inlineRef{margin:8px 0 0;line-height:1.4}
+ .ppt-deck #reserve #inlineRef:empty{display:none}
+ /* LA Code expanded selectors: card fits, CTA above no-go */
+ .ppt-deck #code>.wrap{justify-content:flex-start}
+ .ppt-deck #code .code-panel{flex:1 1 auto;min-height:0;display:flex;flex-direction:column}
+ .ppt-deck #code .code-panel[hidden]{display:none}
+ .ppt-deck #code .card{flex:1 1 auto;min-height:0;overflow:hidden}
+ .ppt-deck #code .result{margin-top:auto}
+ /* Process FAQ open: faq fits, CTA above no-go */
+ .ppt-deck #process #faq{flex:1 1 auto;min-height:0}
+ .ppt-deck #process #faq .card{overflow:hidden}
+ .ppt-deck #process .process-cta{flex:none}
+ /* Proof: review fits above no-go */
+ .ppt-deck #proof>.wrap{justify-content:flex-start}
+ .ppt-deck #proof #reviews{flex:1 1 auto;min-height:0;display:flex;flex-direction:column}
+ .ppt-deck #proof .review-rail{flex:1 1 auto;min-height:0}
+ .ppt-deck #proof .review-rail figure.is-active{height:100%;overflow:hidden;display:flex;flex-direction:column}
+ .ppt-deck #proof .review-rail blockquote{flex:1 1 auto;min-height:0;overflow:hidden}
+}
+@media(max-width:640px) and (max-height:960px){
+ /* tall phones get the compact fit too, never overflow the no-go zone */
+ .ppt-deck #proof .auth-plate{min-height:52px}
+ .ppt-deck #proof .auth-plate img{height:44px!important;max-height:44px!important}
+ .ppt-deck #proof [data-authority-platform="state-licence"] .auth-plate img{height:auto!important;max-height:44px!important}
+ .ppt-deck #proof .auth-card{padding:11px;gap:4px}
+ .ppt-deck #proof .auth-num{font-size:1.35rem}
+ .ppt-deck #proof .auth-card p{font-size:.86rem;line-height:1.36}
+ .ppt-deck #proof .review-rail blockquote{font-size:.96rem;line-height:1.44}
+ .ppt-deck #code h2,.ppt-deck #reserve h2{font-size:1.72rem;line-height:1.08;margin:0}
+ .ppt-deck #code .chips .btn-selector{min-height:44px}
+ .ppt-deck #code .q{margin:8px 0 5px}
+ .ppt-deck #code .result{padding:10px 12px}
+ .ppt-deck #code .result p{margin:4px 0 8px!important;line-height:1.42}
+ .ppt-deck #code .btn-cta{min-height:48px}
+ .ppt-deck #process:has(#faq details[open])>.wrap>.card{padding:12px 14px}
+ .ppt-deck #process:has(#faq details[open]) .ledger span{font-size:.86rem;line-height:1.44}
+ .ppt-deck #process #faq details p{font-size:.88rem;line-height:1.46;margin:2px 0 6px}
+ .ppt-deck #reserve .lede{font-size:.94rem;line-height:1.42;margin:0}
+ .ppt-deck #reserve .card{padding:15px}
+ .ppt-deck #reserve label{margin:7px 0 4px;line-height:1.35}
+ .ppt-deck #reserve input,.ppt-deck #reserve select{min-height:48px;height:48px}
+ .ppt-deck #reserve textarea{min-height:50px}
+ .ppt-deck #reserve form>p{margin-top:10px!important}
+ .ppt-deck #reserve .talk-note{padding:9px 12px;font-size:.92rem;line-height:1.45}
+ .ppt-deck #code .card{padding:13px 14px;display:flex;flex-direction:column}
+ .ppt-deck #code .code-note{margin:0 0 6px;font-size:.86rem;line-height:1.4}
+ .ppt-deck #code .code-tabs{margin-bottom:8px}
+ .ppt-deck #code .q{font-size:.95rem;margin:7px 0 4px}
+ .ppt-deck #code .chips{gap:6px;margin:5px 0 2px}
+ .ppt-deck #code .chips .btn-selector{min-height:44px;padding-inline:10px;font-size:.92rem}
+ .ppt-deck #code .result{padding:10px 12px}
+ .ppt-deck #code .result p{font-size:.93rem}
+ .ppt-deck #process #faq .card{padding:6px 14px}
+ .ppt-deck #process #faq summary{min-height:44px;padding:2px 0}
+ .ppt-deck #process .process-cta{min-height:48px}
+ .ppt-deck #seismic .chips{grid-template-columns:repeat(3,1fr)}
+ .ppt-deck #seismic .chips[data-group="signs"]{grid-template-columns:repeat(4,1fr)}
+ .ppt-deck #seismic .chips[data-group="signs"] .btn-selector{font-size:.8rem;padding-inline:4px;line-height:1.15}
+ .ppt-deck #process>.wrap{gap:8px}
+ .ppt-deck #process>.wrap>.card{padding:12px 14px}
+ .ppt-deck #process .ledger{gap:10px}
+ .ppt-deck #process .ledger b{font-size:1.15rem;margin-bottom:5px}
+ .ppt-deck #process .ledger span{font-size:.85rem;line-height:1.42}
+ .ppt-deck #process .faq-head{margin:0;font-size:1.05rem}
+ .ppt-deck #process #faq{gap:6px}
+ .ppt-deck #process #faq .card{padding:4px 14px;justify-content:flex-start}
+ .ppt-deck #process #faq details{padding:0}
+ .ppt-deck #process #faq summary{font-size:.92rem}
+ .ppt-deck #process #faq details p{font-size:.87rem;line-height:1.42}
+ .ppt-deck #code>.wrap{gap:6px}
+ .ppt-deck #code .eyebrow{margin:0}
+ .ppt-deck #code h2{font-size:1.62rem}
+ .ppt-deck #code .code-tabs{padding:3px;margin-bottom:6px}
+ .ppt-deck #code .code-tab{min-height:44px}
+ .ppt-deck #code .code-note{font-size:.82rem;margin-bottom:4px}
+ .ppt-deck #code .card{padding:11px 13px}
+ .ppt-deck #code .q{margin:4px 0 3px}
+ .ppt-deck #code .result{padding:9px 11px}
+ .ppt-deck #code .chips{gap:5px}
+ .ppt-deck #code .result p{margin:3px 0 7px!important}
+ .ppt-deck #code .btn-cta{min-height:46px}
 }
 </style></body>
 </html>
