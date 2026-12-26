@@ -589,7 +589,7 @@ addEventListener('touchend',function(e){
  if(document.body.style.overflow==='hidden')return;
  var t=e.changedTouches[0],dx=t.clientX-tx,dy=ty-t.clientY;
  if(Math.abs(dy)<72||Math.abs(dx)>Math.abs(dy)*.7||Date.now()-tt>520)return;
- if(e.target.closest&&e.target.closest('.svc-grid,.strip,input,select,textarea,.menu-sheet,.ax-ticket-modal,dialog'))return;
+ if(e.target.closest&&e.target.closest('.svc-grid,.strip,.menu-sheet,.ax-ticket-modal,dialog'))return;
  var cur=current();if(cur.dataset.appScreen!=='screen')return;
  if(Math.abs(window.scrollY-topOf(cur))>110)return;
  var i=screens.indexOf(cur),next=screens[dy>0?i+1:i-1];
@@ -992,75 +992,6 @@ addEventListener('scroll',dockSync,{passive:true});dockSync();
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}[data-screen-fit] *{animation:none!important;transition:none!important}}
 </style>
-<script data-one-screen-paging="v1">
-(function(){
-var screens=[].slice.call(document.querySelectorAll('[data-screen-fit]')).filter(function(e){return /^\d$/.test(e.dataset.screenFit)}).sort(function(a,b){return a.dataset.screenFit-b.dataset.screenFit});
-if(screens.length<2)return;
-var reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
-var lock=false,lockUntil=0,targetIdx=null;
-function tops(){return screens.map(function(e){return Math.round(e.getBoundingClientRect().top+scrollY)})}
-function current(){var t=tops(),best=0,bd=1e9;t.forEach(function(y,i){var d=Math.abs(y-scrollY);if(d<bd){bd=d;best=i}});return best}
-function go(i,explicit){
- i=Math.max(0,Math.min(screens.length-1,i));
- if(lock&&!explicit)return false;
- var y=tops()[i];targetIdx=i;lock=true;lockUntil=Date.now()+(reduced?60:780);
- document.documentElement.dataset.pagingLock='1';
- scrollTo({top:y,behavior:reduced?'auto':'smooth'});
- var done=function(){if(Math.abs(scrollY-y)<=2&&Date.now()>=lockUntil-720||Date.now()>lockUntil+900){lock=false;targetIdx=null;delete document.documentElement.dataset.pagingLock;removeEventListener('scroll',done)}};
- addEventListener('scroll',done,{passive:true});
- setTimeout(function(){if(targetIdx===i){scrollTo({top:y,behavior:'auto'});lock=false;targetIdx=null;delete document.documentElement.dataset.pagingLock}},reduced?90:1100);
- return true;
-}
-function step(dir){if(lock||Date.now()<lockUntil&&lock)return;go(current()+dir,false)}
-function exempt(t){return !!(t.closest&&t.closest('input,select,textarea,.menu-sheet,.ticket-sheet,dialog,[data-no-page]'))}
-function horiz(t){return !!(t.closest&&t.closest('.review-rail,.svc-grid'))}
-/* touch: one gesture, one screen; momentum never skips */
-var ts=null;
-addEventListener('touchstart',function(e){if(innerWidth>820||e.touches.length!==1)return;ts={y:e.touches[0].clientY,x:e.touches[0].clientX,t:e.target,vertical:false,done:false}},{passive:true});
-addEventListener('touchmove',function(e){
- if(!ts||innerWidth>820)return;
- var dy=ts.y-e.touches[0].clientY,dx=ts.x-e.touches[0].clientX;
- if(!ts.vertical&&Math.abs(dy)>10&&Math.abs(dy)>Math.abs(dx)*1.2)ts.vertical=true;
- if(ts.vertical&&!exempt(ts.t)){
-   if(horiz(ts.t)&&Math.abs(dx)>Math.abs(dy))return;
-   e.preventDefault();
-   if(!ts.done&&Math.abs(dy)>42){ts.done=true;step(dy>0?1:-1)}
- }
-},{passive:false});
-addEventListener('touchend',function(e){
- if(!ts)return;
- var dy=ts.y-(e.changedTouches[0]?e.changedTouches[0].clientY:ts.y);
- if(!ts.done&&ts.vertical&&Math.abs(dy)>42&&!exempt(ts.t))step(dy>0?1:-1);
- ts=null;
-},{passive:true});
-/* wheel/trackpad: accumulate one intent, ignore momentum while settling */
-var wheelAcc=0,wheelAt=0;
-addEventListener('wheel',function(e){
- if(innerWidth>820||exempt(e.target))return;
- e.preventDefault();
- if(lock)return;
- var now=Date.now();if(now-wheelAt>240)wheelAcc=0;wheelAt=now;
- wheelAcc+=e.deltaY;
- if(Math.abs(wheelAcc)>48){var d=wheelAcc>0?1:-1;wheelAcc=0;step(d)}
-},{passive:false});
-addEventListener('keydown',function(e){
- if(innerWidth>820||exempt(e.target))return;
- var k=e.key;
- if(k==='ArrowDown'||k==='PageDown'||k===' '){e.preventDefault();step(1)}
- else if(k==='ArrowUp'||k==='PageUp'){e.preventDefault();step(-1)}
- else if(k==='Home'){e.preventDefault();go(0,true)}
- else if(k==='End'){e.preventDefault();go(screens.length-1,true)}
-});
-/* explicit menu/anchor jumps allowed, still settle-locked after */
-document.addEventListener('click',function(e){
- var a=e.target.closest&&e.target.closest('a[href^="#"]');if(!a)return;
- var id=a.getAttribute('href').slice(1),idx=-1;
- screens.forEach(function(s,i){if(s.id===id)idx=i});
- if(idx>=0){e.preventDefault();go(idx,true);history.replaceState(null,'','#'+id)}
-},true);
-window.__axneyPaging={go:go,current:current,locked:function(){return lock},screens:screens.length};
-})();
-</script>
 <style data-back-to-top="v1">
 .ax-back-top{position:fixed;left:calc(50% - 3px);bottom:8px;transform:translateX(-50%);width:44px;height:44px;min-width:44px;min-height:44px;padding:0;margin:0;border:0;outline:0;background:transparent;background-color:transparent;box-shadow:none;color:#B97E14;display:flex;align-items:center;justify-content:center;cursor:pointer;z-index:61;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .25s ease,visibility .25s}
 .ax-back-top svg{display:block;filter:drop-shadow(0 1px 2px rgba(255,255,255,.85))}
@@ -1278,6 +1209,10 @@ window.__axneyCraft={stepper:paint};
  .ppt-deck{height:100dvh;will-change:transform;transition:transform .62s var(--ease-snappy)}
  .ppt-deck>.ppt-slide{margin:0!important;height:100dvh!important;min-height:100dvh!important;max-height:100dvh!important;overflow:hidden;scroll-snap-align:none;scroll-margin:0;flex:none}
  body.ppt-on main{display:none}
+ /* measured non-covering chrome: content clears pills/arrow, dock yields to in-slide CTA, exactly one book CTA */
+ body.ppt-on #dockBtn{display:none!important}
+ .ppt-deck>.ppt-slide>.wrap,.ppt-deck>footer.ppt-slide>.ax-footer-inner{padding-bottom:calc(88px + env(safe-area-inset-bottom))!important;box-sizing:border-box}
+ @media(max-width:640px){.ppt-deck #planner .card,.ppt-deck #code .card{padding:12px;gap:8px}.ppt-deck #planner .wrap,.ppt-deck #code .wrap{gap:8px}.ppt-deck #code .result{padding:8px 10px}.ppt-deck #code .result p{margin:0 0 4px}.ppt-deck #code h2{margin-bottom:2px}}
  /* tablet: native app slide, content column centred, never stretched */
  @media(min-width:641px){
   .ppt-deck>.ppt-slide>.wrap,.ppt-deck>.ppt-slide>.ax-footer-inner{max-width:760px;margin-inline:auto;width:100%}
@@ -1295,6 +1230,42 @@ window.__axneyCraft={stepper:paint};
  }
 }
 @media(max-width:1024px) and (prefers-reduced-motion:reduce){.ppt-deck{transition:none}}
+
+/* parity-844-v1 (Gemini 26 Dec 20:35 PKT): 390x844 P1 CTA/FAQ clear of pills + contact P2s */
+@media(max-width:820px){
+ .ax-cred-row .ax-footer-card{padding-inline:6px}
+ .ax-cred-row strong{font-size:.60rem}
+ [data-theme="dark"] .ax-cred-row .ax-footer-card img[alt="CSLB logo"]{background:transparent;padding:0}
+}
+@media(max-width:820px) and (max-height:860px){
+ .ppt-deck #code>.wrap,.ppt-deck #process>.wrap{gap:4px}
+ section.blk#code[data-screen-fit],section.blk#process[data-screen-fit]{padding-top:64px}
+ #code h2,#process h2{font-size:1.55rem}
+ #code .eyebrow,#process .eyebrow{margin-bottom:2px}
+ #code .code-tabs{margin-bottom:4px}
+ #code .code-tab{min-height:44px}
+ #code .code-note{margin-bottom:0}
+ #code .code-panel .card{padding:10px 14px}
+ #code .q{margin:4px 0 3px}
+ #code .chips{gap:4px}
+ #code .result{padding:8px 12px;margin-top:4px}
+ #process .ledger div{padding:3px 0}
+ #process .ledger span{line-height:1.32}
+ #process .card{padding:8px 16px}
+ .faq-head{margin:6px 0 4px;font-size:1.05rem}
+ #faq details p{margin-bottom:4px;font-size:.85rem;line-height:1.35}
+ #code .q{margin:3px 0 2px;font-size:.88rem}
+ #code .result p{line-height:1.3}
+ .ppt-deck #planner>.wrap{gap:4px}
+ section.blk#planner[data-screen-fit]{padding-top:64px}
+ #planner h2{font-size:1.55rem}
+ #planner .eyebrow{margin-bottom:2px}
+ #planner .lede{margin-bottom:4px;line-height:1.4}
+ #planner .brief-nav{margin-top:8px}
+ #planner .brief-nav .btn-selector,#planner .brief-nav .btn-cta{min-height:48px}
+ #planner .q{margin:4px 0 3px}
+ #planner .chips{gap:4px}
+}
 </style>
 <script data-ppt-slides="v1">
 (function(){
@@ -1322,7 +1293,7 @@ function sync(){
  var mc=document.getElementById('menuCurrent');if(mc)mc.textContent=cur.dataset.sectionName||'Home';
  document.querySelectorAll('[data-screen-link]').forEach(function(a){a.classList.toggle('is-current',a.getAttribute('href')==='#'+cur.id)});
  var dock=document.getElementById('dockBtn');
- if(dock){var show=(idx===5);dock.style.opacity=show?'1':'0';dock.style.pointerEvents=show?'auto':'none';dock.style.transform=show?'none':'translateY(90px)';dock.classList.toggle('show',show)}
+ if(dock){var show=false; /* dock yields: in-slide CTA is the one book CTA */dock.style.opacity=show?'1':'0';dock.style.pointerEvents=show?'auto':'none';dock.style.transform=show?'none':'translateY(90px)';dock.classList.toggle('show',show)}
  var btn=document.querySelector('[data-back-to-top]');
  if(btn){btn.hidden=idx===0;document.body.classList.toggle('back-top-on',idx>=1)}
  if(document.activeElement&&slides[idx]&&!slides[idx].contains(document.activeElement)&&document.activeElement.blur&&document.activeElement.closest&&document.activeElement.closest('.ppt-slide'))document.activeElement.blur();
@@ -1366,11 +1337,12 @@ function teardown(){
  document.documentElement.classList.remove('ppt-on');document.body.classList.remove('ppt-on');
  delete document.documentElement.dataset.pptLock;delete document.documentElement.dataset.pptSlide;
 }
-function exempt(t){return !!(t.closest&&t.closest('input,select,textarea,.menu-sheet,.ax-ticket-modal,dialog,[data-no-page]'))}
+function exempt(t){return !!(t.closest&&t.closest('.menu-sheet,.ax-ticket-modal,dialog,[data-no-page]'))}
+function fieldExempt(t){return !!(t.closest&&t.closest('input,select,textarea,[contenteditable]'))}
 function horiz(t){return !!(t.closest&&t.closest('.review-rail,.svc-grid,.strip'))}
 function modalOpen(){return document.body.style.overflow==='hidden'||!!document.querySelector('.menu-sheet.open,.ax-ticket-modal.open,dialog[open]')}
 /* capture phase: PPT engine owns vertical intent, legacy scroll paging never runs */
-var ts=null;
+var ts=null,suppressClickUntil=0;
 document.addEventListener('touchstart',function(e){
  if(!deck||e.touches.length!==1)return;
  ts={y:e.touches[0].clientY,x:e.touches[0].clientX,t:e.target,at:Date.now(),done:false};
@@ -1380,14 +1352,14 @@ document.addEventListener('touchmove',function(e){
  var dy=ts.y-e.touches[0].clientY,dx=ts.x-e.touches[0].clientX;
  if(Math.abs(dx)>Math.abs(dy)*1.2&&horiz(ts.t))return;
  if(Math.abs(dy)>8){e.preventDefault();e.stopPropagation()}
- if(!ts.done&&Math.abs(dy)>42&&!exempt(ts.t)){ts.done=true;step(dy>0?1:-1)}
+ if(!ts.done&&Math.abs(dy)>42&&!exempt(ts.t)){ts.done=true;suppressClickUntil=Date.now()+700;step(dy>0?1:-1)}
 },{capture:true,passive:false});
 document.addEventListener('touchend',function(e){
  if(!deck||!ts)return;
  var dy=ts.y-(e.changedTouches[0]?e.changedTouches[0].clientY:ts.y);
  var dx=ts.x-(e.changedTouches[0]?e.changedTouches[0].clientX:ts.x);
  var flick=Date.now()-ts.at<260&&Math.abs(dy)>24;
- if(!ts.done&&!modalOpen()&&!exempt(ts.t)&&(Math.abs(dy)>42||flick)&&Math.abs(dy)>Math.abs(dx))step(dy>0?1:-1);
+ if(!ts.done&&!modalOpen()&&!exempt(ts.t)&&(Math.abs(dy)>42||flick)&&Math.abs(dy)>Math.abs(dx)){suppressClickUntil=Date.now()+700;step(dy>0?1:-1)}
  ts=null;
 },{capture:true,passive:true});
 var wheelAcc=0,wheelAt=0;
@@ -1400,7 +1372,7 @@ document.addEventListener('wheel',function(e){
  if(Math.abs(wheelAcc)>48){var d=wheelAcc>0?1:-1;wheelAcc=0;step(d)}
 },{capture:true,passive:false});
 document.addEventListener('keydown',function(e){
- if(!deck||modalOpen()||exempt(e.target))return;
+ if(!deck||modalOpen()||fieldExempt(e.target))return;
  var k=e.key;
  if(k==='ArrowDown'||k==='PageDown'||k===' '){e.preventDefault();e.stopPropagation();step(1)}
  else if(k==='ArrowUp'||k==='PageUp'){e.preventDefault();e.stopPropagation();step(-1)}
@@ -1409,6 +1381,7 @@ document.addEventListener('keydown',function(e){
 },true);
 document.addEventListener('click',function(e){
  if(!deck)return;
+ if(Date.now()<suppressClickUntil){e.preventDefault();e.stopPropagation();return}
  if(e.target.closest&&e.target.closest('#dockBtn')){e.preventDefault();e.stopPropagation();go(6,true);return}
  if(e.target.closest&&e.target.closest('[data-back-to-top]')){e.preventDefault();e.stopPropagation();go(0,true);return}
  var a=e.target.closest&&e.target.closest('a[href^="#"]');if(!a)return;
