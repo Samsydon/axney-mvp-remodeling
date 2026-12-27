@@ -1,3 +1,1 @@
-# axney-mvp-remodeling
-
-Preview site.
+# MVP Remodeling preview
